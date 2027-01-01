@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8FD8C6"/>
+      <stop offset="55%" stop-color="#69BFA8"/>
+      <stop offset="100%" stop-color="#4A9B8E"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#FFF5C4" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFF5C4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE88A"/>
+      <stop offset="100%" stop-color="#F6B93B"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="215" r="190" fill="url(#glow)"/>
+  <!-- Subtle 8-point star frame -->
+  <g transform="translate(256 256)" opacity="0.16" fill="#FFFFFF">
+    <rect x="-155" y="-155" width="310" height="310" rx="28"/>
+    <rect x="-155" y="-155" width="310" height="310" rx="28" transform="rotate(45)"/>
+  </g>
+  <!-- Crescent -->
+  <path d="M292 108a112 112 0 1 0 100 162 86 86 0 1 1-100-162z" fill="url(#gold)" stroke="#E59819" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Twinkling Star -->
+  <path d="M322 146l12 28 30 3-23 20 7 29-26-16-26 16 7-29-23-20 30-3z" fill="#FFF8D6" stroke="#F6B93B" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Sweet Pink Tulip below -->
+  <g transform="translate(256 368)">
+    <path d="M0 0v68" stroke="#2D7A62" stroke-width="14" stroke-linecap="round"/>
+    <path d="M0 58c-26-6-48-28-52-56 26 2 46 22 52 56z" fill="#82D173"/>
+    <path d="M0 58c26-6 48-28 52-56-26 2-46 22-52 56z" fill="#6AC165"/>
+    <path d="M-44-16c-6-34 8-58 24-66 4 18 14 26 20 30 6-4 16-12 20-30 16 8 30 32 24 66-6 28-24 44-44 44s-38-16-44-44z" fill="#FF8DA1" stroke="#E8627F" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M0-58c10 14 14 34 10 56-4 18-10 28-10 28s-6-10-10-28c-4-22 0-42 10-56z" fill="#FFB3C1"/>
+  </g>
+</svg>

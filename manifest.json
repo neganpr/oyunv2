@@ -1,0 +1,19 @@
+{
+  "name": "Nur Bahçesi - Minik Kalpler Oyunu",
+  "short_name": "Nur Bahçesi",
+  "description": "3 yaş çocuklar için basit, eğlenceli ve eğitici İslami mini oyunlar",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF9EC",
+  "theme_color": "#69BFA8",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

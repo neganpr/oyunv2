@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Nur Bahçesi" />
+  <meta name="theme-color" content="#69BFA8" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>Nur Bahçesi</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Particle / Confetti / Sparkle Layer -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating subtle decorative pattern -->
+  <div class="bg-pattern" aria-hidden="true"></div>
+
+  <div id="app" class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <button id="btn-home" class="icon-btn home-btn hidden" aria-label="Ana sayfa">
+        <span id="home-icon"></span>
+      </button>
+
+      <div id="header-title" class="header-pill">
+        <span id="header-badge"></span>
+        <span id="header-text">Nur Bahçesi</span>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-sound" class="icon-btn sound-btn" aria-label="Ses">
+          <span id="sound-icon"></span>
+        </button>
+        <button id="btn-parent" class="icon-btn parent-btn" aria-label="Ebeveyn bilgisi">
+          <span id="parent-icon"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HOME SCREEN -->
+    <main id="screen-home" class="screen screen-home active">
+      <div class="home-sky" aria-hidden="true">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="sky-crescent" id="home-crescent"></div>
+      </div>
+
+      <div class="hero-greeting">
+        <h1 class="app-title">Nur Bahçesi</h1>
+        <p class="app-subtitle">Oynamak istediğin oyuna dokun!</p>
+      </div>
+
+      <div class="game-grid">
+        <button class="game-card card-giydirme" data-game="giydirme">
+          <span class="card-glow"></span>
+          <span class="card-art card-art-wide" id="card-art-giydirme"></span>
+          <span class="card-wide-info">
+            <span class="card-label">Giydirme</span>
+            <span class="card-tag">Maşallah • Tesettürlü</span>
+          </span>
+        </button>
+
+        <button class="game-card card-nimetler" data-game="nimetler">
+          <span class="card-glow"></span>
+          <span class="card-art" id="card-art-nimetler"></span>
+          <span class="card-label">Nimetler</span>
+          <span class="card-tag">Elhamdülillah</span>
+        </button>
+
+        <button class="game-card card-sozler" data-game="sozler">
+          <span class="card-glow"></span>
+          <span class="card-art" id="card-art-sozler"></span>
+          <span class="card-label">Güzel Sözler</span>
+          <span class="card-tag">Bismillah</span>
+        </button>
+
+        <button class="game-card card-eslestirme" data-game="eslestirme">
+          <span class="card-glow"></span>
+          <span class="card-art" id="card-art-eslestirme"></span>
+          <span class="card-label">Eşleştir</span>
+          <span class="card-tag">Maşallah</span>
+        </button>
+
+        <button class="game-card card-tesbih" data-game="tesbih">
+          <span class="card-glow"></span>
+          <span class="card-art" id="card-art-tesbih"></span>
+          <span class="card-label">Işıklı Tesbih</span>
+          <span class="card-tag">Sübhanallah</span>
+        </button>
+      </div>
+
+      <!-- Star Reward Jar -->
+      <button id="star-jar-btn" class="star-jar-bar" aria-label="Yıldız kavanozum">
+        <span class="jar-art" id="jar-art"></span>
+        <span class="jar-info">
+          <span class="jar-title">Yıldız Kavanozum</span>
+          <span class="jar-count"><span id="star-count">0</span> Altın Yıldız</span>
+        </span>
+        <span class="jar-sparkle" id="jar-sparkle">✨</span>
+      </button>
+
+      <!-- Gentle Meadow Hills & Tulips -->
+      <div class="meadow" aria-hidden="true">
+        <div class="hill hill-back"></div>
+        <div class="hill hill-front"></div>
+        <div class="meadow-tulip tulip-1" id="tulip-1"></div>
+        <div class="meadow-tulip tulip-2" id="tulip-2"></div>
+        <div class="meadow-tulip tulip-3" id="tulip-3"></div>
+      </div>
+    </main>
+
+    <!-- GAME 1: NİMETLER (BLESSINGS GARDEN) -->
+    <section id="screen-nimetler" class="screen screen-game screen-nimetler">
+      <div class="progress-bar-wrap">
+        <div class="progress-dots" id="nimet-dots"></div>
+      </div>
+
+      <div class="speech-bubble" id="nimet-bubble">
+        <span id="nimet-bubble-text">Parlayan nimetlere dokun!</span>
+      </div>
+
+      <div class="nimet-stage" id="nimet-stage">
+        <div class="meadow game-meadow" aria-hidden="true">
+          <div class="hill hill-back"></div>
+          <div class="hill hill-front"></div>
+        </div>
+        <!-- Floating blessing bubbles injected here -->
+        <div class="bubble-field" id="nimet-field"></div>
+        <div class="big-bloom" id="nimet-bloom" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- GAME 2: GÜZEL SÖZLER (DAILY PHRASES) -->
+    <section id="screen-sozler" class="screen screen-game screen-sozler">
+      <div class="progress-bar-wrap">
+        <div class="progress-dots" id="sozler-dots"></div>
+      </div>
+
+      <div class="speech-bubble" id="sozler-bubble">
+        <span id="sozler-bubble-text">Hadi dokunalım!</span>
+      </div>
+
+      <div class="sozler-stage" id="sozler-stage">
+        <div class="soz-card" id="soz-card">
+          <div class="soz-scene-title" id="soz-scene-title">Yemek zamanı!</div>
+          <button class="soz-target" id="soz-target" aria-label="Dokun">
+            <span class="pulse-ring"></span>
+            <span class="soz-art" id="soz-art"></span>
+          </button>
+          <div class="soz-phrase" id="soz-phrase">Bismillah!</div>
+        </div>
+
+        <button class="big-next-btn hidden" id="soz-next-btn">
+          <span>Sonraki</span>
+          <span class="next-arrow">➜</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- GAME 3: EŞLEŞTİRME (SHAPE & SYMBOL MATCHING) -->
+    <section id="screen-eslestirme" class="screen screen-game screen-eslestirme">
+      <div class="progress-bar-wrap">
+        <div class="progress-dots" id="match-dots"></div>
+      </div>
+
+      <div class="speech-bubble" id="match-bubble">
+        <span id="match-bubble-text">Aynı olan yere koyalım!</span>
+      </div>
+
+      <div class="match-stage" id="match-stage">
+        <div class="match-slots" id="match-slots"></div>
+        <div class="match-tray" id="match-tray"></div>
+      </div>
+    </section>
+
+    <!-- GAME 4: IŞIKLI TESBİH (DHIKR & COUNTING BEADS) -->
+    <section id="screen-tesbih" class="screen screen-game screen-tesbih">
+      <div class="tesbih-mode-bar">
+        <button class="mode-chip active" data-dhikr="subhanallah">
+          <span class="chip-dot dot-blue"></span>
+          <span>Sübhanallah</span>
+        </button>
+        <button class="mode-chip" data-dhikr="elhamdulillah">
+          <span class="chip-dot dot-green"></span>
+          <span>Elhamdülillah</span>
+        </button>
+        <button class="mode-chip" data-dhikr="allahuekber">
+          <span class="chip-dot dot-gold"></span>
+          <span>Allahu Ekber</span>
+        </button>
+      </div>
+
+      <div class="tesbih-stage">
+        <div class="tesbih-sky-glow" id="tesbih-sky-glow"></div>
+        <div class="tesbih-lantern" id="tesbih-lantern"></div>
+
+        <div class="tesbih-phrase-display" id="tesbih-phrase">Sübhanallah</div>
+        <div class="tesbih-counter" id="tesbih-counter">0 / 5</div>
+
+        <div class="bead-arc" id="bead-arc"></div>
+
+        <button class="tap-dhikr-btn" id="tap-dhikr-btn">
+          <span class="pulse-ring"></span>
+          <span class="tap-btn-inner">Dokun ✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- GAME 5: TESETTÜRLÜ GİYDİRME -->
+    <section id="screen-giydirme" class="screen screen-game screen-giydirme">
+      <div class="du-stage-card">
+        <div id="dressup-avatar" class="du-avatar"></div>
+        <div class="du-side-actions">
+          <button id="du-random-btn" class="du-action-btn du-random-btn" aria-label="Sürpriz kıyafet">
+            <span>🪄</span>
+            <span class="du-btn-label">Sürpriz</span>
+          </button>
+          <button id="du-done-btn" class="du-action-btn du-done-btn" aria-label="Tamam">
+            <span>✨</span>
+            <span class="du-btn-label">Tamam!</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="du-controls">
+        <div id="dressup-tabs" class="du-tabs"></div>
+        <div id="dressup-options" class="du-options"></div>
+      </div>
+    </section>
+
+    <!-- CELEBRATION OVERLAY (No harsh popups, warm joyful feedback) -->
+    <div id="celebration-overlay" class="celebration hidden">
+      <div class="celebration-card">
+        <div class="celebration-star" id="celebration-star"></div>
+        <div class="celebration-title" id="celebration-title">Aferin!</div>
+        <div class="celebration-sub" id="celebration-sub">Maşallah sana!</div>
+        <div class="celebration-actions">
+          <button id="btn-celeb-again" class="celeb-btn celeb-primary">Bir Daha!</button>
+          <button id="btn-celeb-home" class="celeb-btn celeb-secondary">Oyunlar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARENT INFO MODAL -->
+    <div id="parent-modal" class="modal hidden">
+      <div class="modal-card">
+        <button id="parent-close" class="modal-close" aria-label="Kapat">✕</button>
+        <h2>Ebeveyn Köşesi</h2>
+        <p class="modal-desc">
+          <strong>Nur Bahçesi</strong>, 3 yaş civarı çocukların okuma bilmeden güvenle oynayabileceği,
+          reklamsız, sakin ve sevgi dolu bir İslami mini oyun setidir.
+        </p>
+        <ul class="parent-list">
+          <li><strong>Giydirme:</strong> El ve ayak bileklerine kadar tamamen kapalı tesettürlü karakteri renkli başörtüsü, elbise/ferace, babet ve süslerle giydirir.</li>
+          <li><strong>Nimetler:</strong> Allah'ın yarattığı güzellikleri tanır ve <em>Elhamdülillah</em> der.</li>
+          <li><strong>Güzel Sözler:</strong> Yemek, su, uyku, selam ve hapşırma gibi anlarda <em>Bismillah, Elhamdülillah, Maşallah, Selamün Aleyküm</em> öğrenir.</li>
+          <li><strong>Eşleştir:</strong> Hilal, yıldız, kandil, gül ve cami şekillerini eşleştirerek dikkat geliştirir.</li>
+          <li><strong>Işıklı Tesbih:</strong> Renkli boncuklarla 1'den 5'e sayarak <em>Sübhanallah, Elhamdülillah, Allahu Ekber</em> zikirlerini sever.</li>
+        </ul>
+        <div class="parent-tip">
+          <strong>Telefona Uygulama Gibi Ekle:</strong><br />
+          Tarayıcı menüsünden <em>“Ana Ekrana Ekle”</em> seçeneğine dokunarak tam ekran ve çevrimdışı oynatabilirsiniz.
+        </div>
+        <div class="parent-footer">
+          <button id="btn-reset-stars" class="reset-btn">Yıldızları Sıfırla</button>
+          <button id="btn-replay-sound" class="test-sound-btn">Sesi Dene 🔊</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./icons.js"></script>
+  <script src="./dressup.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
